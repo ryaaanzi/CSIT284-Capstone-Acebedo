@@ -1,14 +1,14 @@
 # X0 – Clinic Visit Log
 
-A Flutter-based clinic visit logging system that helps students submit clinic visits and allows nurses to monitor and manage the waiting queue.
+A Flutter-based clinic visit logging system that allows students to submit clinic visits and helps nurses monitor and manage the waiting queue.
 
 ## 1. Project Overview
 
-X0 – Clinic Visit Log is a web-based application developed to make recording and monitoring student clinic visits more organized.
+X0 – Clinic Visit Log is a web application developed to make recording and monitoring student clinic visits more organized.
 
-Students can submit their clinic visits by entering their student ID and describing their symptoms. The system automatically records the date and time of each submission.
+Students can submit a clinic visit by entering their student ID and describing their symptoms. The application automatically records the date and time of each submission.
 
-Nurses can view submitted visits, monitor waiting and attended visits, mark visits as attended, and delete visit entries when necessary.
+Nurses can view submitted visits, monitor waiting and attended records, mark visits as attended, and delete visit entries when necessary.
 
 **Intended Users:**
 - Students who need to log a clinic visit.
@@ -35,11 +35,11 @@ Nurses can view submitted visits, monitor waiting and attended visits, mark visi
 - Submit a clinic visit using a student ID and symptom description.
 - Automatically record the visit timestamp.
 - View recent clinic visit entries.
-- Receive notifications when a submission succeeds or fails.
+- Receive success and error notifications.
 - Validate required fields before submission.
 
 ### Nurse Features
-- View all submitted clinic visits.
+- View submitted clinic visits.
 - Monitor waiting and attended visits separately.
 - View the number of waiting and attended visits.
 - Mark a visit as attended.
@@ -59,7 +59,7 @@ Nurses can view submitted visits, monitor waiting and attended visits, mark visi
 | Flutter | Application framework and user interface |
 | Dart | Main programming language |
 | Firebase Core | Firebase initialization |
-| Cloud Firestore | Cloud database for clinic visit records |
+| Cloud Firestore | Cloud database |
 | Visual Studio Code | Development environment |
 | Git | Version control |
 | GitHub | Source code repository |
@@ -69,9 +69,9 @@ Nurses can view submitted visits, monitor waiting and attended visits, mark visi
 
 ### Architecture
 
-The application follows a layered, component-based structure with separation of concerns. Each part has a specific responsibility.
+The application follows a layered, component-based structure with separation of concerns. Each component has a specific responsibility.
 
-**Project Structure:**
+### Project Structure
 
 ```text
 lib/
@@ -90,11 +90,11 @@ lib/
 
 ### Main Components
 
-- **main.dart** – Initializes Firebase, configures the application theme, and manages navigation between the student and nurse screens.
+- **main.dart** – Initializes Firebase, configures the application theme, and manages navigation.
 - **clinic_visit.dart** – Defines the ClinicVisit model and handles conversion between Dart objects and Firestore data.
 - **firestore_service.dart** – Handles database operations such as adding, retrieving, updating, deleting, and seeding visit records.
 - **student_visit_screen.dart** – Provides the student visit submission form and displays recent visits.
-- **nurse_queue_screen.dart** – Displays waiting and attended visits and provides nurse queue management actions.
+- **nurse_queue_screen.dart** – Displays waiting and attended visits and provides queue management actions.
 - **visit_card.dart** – Reusable widget for displaying clinic visit information and available actions.
 
 ### Object-Oriented Programming Principles
@@ -103,7 +103,7 @@ lib/
 - **Abstraction** – FirestoreService hides database operation details from the user interface.
 - **Reusability** – VisitCard is reused to display clinic visit information.
 - **Separation of Concerns** – Database operations, data models, and user interface components are organized separately.
-- **Composition** – The application combines screens, services, models, and reusable widgets to build the complete system.
+- **Composition** – The application combines screens, services, models, and reusable widgets.
 
 The project uses a component-based structure and does not claim a formal MVC or MVVM implementation.
 
@@ -114,7 +114,7 @@ The project uses a component-based structure and does not claim a formal MVC or 
 3. FirestoreService saves the visit to the `clinic_visits` collection.
 4. The nurse queue listens for database changes and displays updated records.
 5. The nurse can mark a visit as attended or delete an entry.
-6. Firestore updates are reflected in the application through real-time streams.
+6. Firestore updates are reflected through real-time streams.
 
 ## 7. Installation and Setup Instructions
 
@@ -135,7 +135,7 @@ The project uses a component-based structure and does not claim a formal MVC or 
 git clone https://github.com/ryaaanzi/CSIT284-Capstone-Acebedo.git
 ```
 
-**2. Open the project folder**
+**2. Open the Flutter project folder**
 
 ```bash
 cd CSIT284-Capstone-Acebedo/capstone-acebedo
@@ -167,61 +167,58 @@ flutter run -d chrome
 
 ### Firebase Configuration
 
-The project uses Firebase Core and Cloud Firestore.
-
 The Firebase configuration file is located at:
 
-```text
-lib/firebase_options.dart
-```
+`lib/firebase_options.dart`
 
-To run the application with another Firebase project, configure the appropriate Firebase project and update the application configuration.
+The application uses Firebase Core and Cloud Firestore. To use another Firebase project, configure the appropriate Firebase project and update the application configuration.
 
-The Firestore database must also be configured with suitable security rules and access permissions.
+The Firestore database must also have suitable security rules and access permissions.
 
 ## 8. Screenshots
+
+The following screenshots show the actual application interface and its main functions.
 
 ### Student Visit Submission Screen
 
 Students can submit clinic visits by entering their student ID and symptom description.
 
-![Student Visit Screen](capstone-acebedo/screenshots/student-visit.png)
+![Student Visit Screen](./capstone-acebedo/screenshots/student-visit.png)
 
 ### Nurse Queue Screen
 
 Nurses can monitor waiting and attended visits through the queue dashboard.
 
-![Nurse Queue Screen](capstone-acebedo/screenshots/nurse-queue.png)
+![Nurse Queue Screen](./capstone-acebedo/screenshots/nurse-queue.png)
 
 ### Successful Visit Submission
 
 The application displays a confirmation after a visit has been submitted successfully.
 
-![Successful Visit Submission](capstone-acebedo/screenshots/visit-submitted.png)
+![Successful Visit Submission](./capstone-acebedo/screenshots/visit-submitted.png)
 
 ### Attended Visit
 
 Nurses can mark a submitted visit as attended, updating its status in the queue.
 
-![Attended Visit](capstone-acebedo/screenshots/attended-visit.png)
+![Attended Visit](./capstone-acebedo/screenshots/attended-visit.png)
 
 ### Delete Confirmation
 
 The application asks for confirmation before deleting a clinic visit record.
 
-![Delete Confirmation](capstone-acebedo/screenshots/delete-confirmation.png)
-```
+![Delete Confirmation](./capstone-acebedo/screenshots/delete-confirmation.png)
 
 ## 9. Known Limitations
 
 - The application does not currently include user login or authentication.
 - The system records student IDs and symptom descriptions but does not maintain detailed medical records.
 - Medicine inventory management is not included.
-- The application uses sample clinic visit records for demonstration and testing.
+- Sample clinic visit records are used for demonstration and testing.
 - Firebase security rules must be configured appropriately before production use.
-- The current Firestore test-mode rules are temporary and are not suitable for a production deployment.
+- The current Firestore test-mode rules are temporary and are not suitable for production deployment.
 
-**Privacy Note:** Only dummy data should be used for demonstrations and testing. Do not enter real student or sensitive medical information while the database is using temporary test-mode access rules.
+**Privacy Note:** Only dummy data should be used for demonstrations and testing. Do not enter real student or sensitive medical information while the database uses temporary test-mode access rules.
 
 ## 10. Future Improvements
 
